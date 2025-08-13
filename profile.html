@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness App - Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f2f2f2;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    form,
+    .section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #219150;
+    }
+    .nav-links {
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #27ae60;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="workouts.html">Workouts</a>
+    <a href="profile.html">Profile</a>
+  </div>
+
+  <h2>👤 Profile Information</h2>
+  <form id="profileForm">
+    <label>Name:</label><input type="text" id="name" required />
+    <label>Gender:</label>
+    <select id="gender">
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <label>Birthday:</label><input type="date" id="birthday" />
+    <label>Units:</label>
+    <select id="units">
+      <option>cm/kg</option>
+      <option>inch/lbs</option>
+    </select>
+    <label>Height:</label><input type="number" id="height" />
+    <label>Weight:</label><input type="number" id="weight" />
+    <label>Goal:</label><input type="text" id="goal" />
+    <label>Any Body Pains:</label><textarea id="pains"></textarea>
+    <label>Email:</label><input type="email" id="email" />
+    <button type="button" onclick="saveProfile()">Save</button>
+  </form>
+
+  <h2>🏋️‍♂️ Exercise Packs</h2>
+  <div class="section">
+    <label>Select Packs:</label>
+    <input type="checkbox" id="barbell" /> Barbell <br />
+    <input type="checkbox" id="dumbbell" /> Dumbbell <br />
+    <input type="checkbox" id="yoga" /> Yoga <br />
+  </div>
+
+  <h2>⏰ Workout Reminders</h2>
+  <div class="section">
+    <label>Workout Days:</label>
+    <select multiple id="days">
+      <option>Monday</option>
+      <option>Tuesday</option>
+      <option>Wednesday</option>
+      <option>Thursday</option>
+      <option>Friday</option>
+      <option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+    <label>Workout Time:</label>
+    <input type="time" id="workoutTime" />
+  </div>
+
+  <h2>📋 Exercise Instructions</h2>
+  <div class="section">
+    <label>Coach Type:</label>
+    <select id="coachType">
+      <option>Voice</option>
+      <option>Countdown</option>
+    </select>
+    <label>Countdown Duration (seconds):</label>
+    <input type="number" id="countdown" value="30" />
+    <label>Exercise List:</label>
+    <textarea
+      id="exerciseList"
+      placeholder="e.g., Push-ups, Squats, Plank"
+    ></textarea>
+  </div>
+
+  <h2>⭐ Rate This App</h2>
+  <div class="section">
+    <label>Rate (1 to 5):</label>
+    <select id="rating">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+    </select>
+  </div>
+
+  <h2>✉️ Send Feedback</h2>
+  <div class="section">
+    <label>Your Feedback:</label>
+    <textarea id="feedback"></textarea>
+    <button onclick="sendFeedback()">Send</button>
+  </div>
+
+  <button style="background-color: #e74c3c" onclick="logout()">Logout</button>
+
+  <script>
+    function saveProfile() {
+      alert('Profile saved successfully!');
+    }
+    function sendFeedback() {
+      const fb = document.getElementById('feedback').value;
+      if (fb.trim()) {
+        alert('Thanks for your feedback!');
+        document.getElementById('feedback').value = '';
+      } else {
+        alert('Please enter feedback.');
+      }
+    }
+    function logout() {
+      alert('You have been logged out.');
+    }
+  </script>
+</body>
+</html>
